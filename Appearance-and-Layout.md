@@ -50,7 +50,7 @@ Every panel header has a pin button (**📌**) and a close button (**✕**) on i
 
 ### Unpin a panel into an edge tab
 
-1. Click **📌** in the panel header while the panel is docked. The panel collapses into an edge tab. Its pin button is dimmed and its tooltip changes to the German `Panel lösen — klappt an den Rand ein` while docked; on the edge tab the tooltip is `Panel ausfahren`.
+1. Click **📌** in the panel header while the panel is docked. The panel collapses into an edge tab. The pin button's tooltip is **Unpin panel — collapses to the edge** while the panel is docked; on the edge tab the tooltip is **Open panel**, and inside the flyout the dimmed pin button shows **Pin panel**.
 2. Where the tab appears depends on the panel: **Log Sources** on the left edge, **Analysis** on the right edge, **Detail** at the bottom-left of the log list column, and **Timeline** at the bottom-left just above the status bar.
 3. Click the edge tab to slide the panel out as a flyout over the workspace, sized to the panel's remembered size and aligned to its edge. Sources and Analysis flyouts stretch over the full content height; Detail and Timeline flyouts slide up from the bottom.
 4. Close the flyout in any of these ways:
@@ -58,11 +58,11 @@ Every panel header has a pin button (**📌**) and a close button (**✕**) on i
    - Click anywhere outside the flyout. That click dismisses the flyout and does not also act on the row or control underneath.
    - Press **Escape**. Escape closes a flyout first; only the next Escape clears the source focus.
    - Open a different panel's edge tab. Only one flyout is open at a time, and the new one replaces the old.
-5. To dock the panel again, click **📌** in its header while the flyout is open (tooltip `Panel anheften`). The panel returns to its slot at its saved size. Pinning a closed panel is not possible because it has no header; use the View menu instead.
+5. To dock the panel again, click **📌** in its header while the flyout is open (tooltip **Pin panel**). The panel returns to its slot at its saved size. Pinning a closed panel is not possible because it has no header; use the View menu instead.
 
 ### Close a panel and bring it back
 
-1. Click **✕** in the panel header. The panel and its splitter disappear and the remaining content reclaims the space. Tooltips on the panel buttons are still in German (`Panel schließen — zurück über View → Panels`), even though the rest of the panel labels are English.
+1. Click **✕** in the panel header. The panel and its splitter disappear and the remaining content reclaims the space. The close button's tooltip is **Close panel — reopen via View → Panels** (automation name **Close panel**).
 2. Reopen it with **View > Panels** and click the panel's name: `Log Sources`, `Analysis`, `Detail`, or `Timeline`. Choosing a panel from the menu docks it again, so it returns as a normal docked panel rather than an edge tab.
 3. The **View > Panels** entries are checkable. Unchecking an entry closes that panel. An auto-hidden panel still shows its menu entry checked, because it is not closed; use the edge tab or the pin button to tell it apart from a docked panel.
 

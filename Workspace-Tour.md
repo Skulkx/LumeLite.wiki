@@ -34,7 +34,7 @@ When a filter is active, a second line under the toolbar shows **filter chips** 
 
 The left column is headed **LOG SOURCES**. Each open log file gets a card with a colored dot, the file name (full path as tooltip), error and warning badges such as **E358 W771**, a **✕** close button, a second line like **Android Logcat · 19963 lines · 1.84 MB**, and a per-source live toggle **○ LIVE OFF / ● LIVE ON**. The colored dot is also the visibility switch: filled means shown, a ring means hidden.
 
-The panel header has the global live toggle and, while a source is focused, a **✕ Focus** button. Below the log cards, **PERFORMANCE LOGS** lists metric sources such as the demo's **sample-android-logcat.log — Akku**. The bottom buttons are **Load…** and **+ Add Logfile**.
+The panel header has the global live toggle and, while a source is focused, a **✕ Focus** button. Below the log cards, **PERFORMANCE LOGS** lists metric sources such as the demo's **sample-android-logcat.log — Battery**. The bottom buttons are **Load…** and **+ Add Logfile**.
 
 Drag the panel's right border to resize it. The pin button docks the panel or collapses it to a vertical edge tab; **✕** closes it, and **View → Panels** reopens it. Full source management is in [Open and Manage Logs](Open-and-Manage-Logs).
 
@@ -71,7 +71,7 @@ Drag the splitter above the Detail area to change its height; pin or close it wi
 
 ## 5. Metric legend and timeline
 
-Above the timeline is the metric legend, present only while metric data is loaded. In the demo it is grouped under **sample-android-logcat.log — Akku** with chips such as **Akkustand 100,0 %**, **Temperatur 33,1 °C**, **Spannung 4.347 mV**, and **Strom 256 mA**. Each chip toggles its curve in the chart.
+Above the timeline is the metric legend, present only while metric data is loaded. In the demo it is grouped under **sample-android-logcat.log — Battery** with chips such as **Battery Level 100,0 %**, **Temperature 33,1 °C**, **Voltage 4.347 mV**, and **Current 256 mA**. Each chip toggles its curve in the chart.
 
 The timeline header has **Resolution** (**Auto**, **1 s**, **10 s**, **1 min**, **5 min**, **1 h**), **−** and **+**, **Fit**, **Clear**, the local range readout such as **03.08.2026 08:00:00 – 13:43:11**, a **?** help button, and panel pin/close buttons. The chart has two layers: a thin overview strip across the top covering the whole loaded span, and the main plot with bars per time bucket above a local time axis.
 

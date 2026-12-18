@@ -27,7 +27,7 @@ Bars count entries that pass the current filters: hidden sources, severity selec
 Other marks in the plot:
 
 - **Selected row marker**: a solid blue vertical line with a small head at the top, at the timestamp of the selected list row.
-- **Hover line**: a dotted vertical line under the mouse with a tooltip showing bucket start time, total entries, errors, warnings, and how many entries of the bucket lie outside the current time selection.
+- **Hover line**: a dotted vertical line under the mouse with a tooltip showing bucket start time, total entries, errors, warnings, and how many entries of the bucket lie outside the current time selection (labeled **outside**).
 - **Bucket callouts**: error count in red and warning count in amber at the top of a bucket when bars are at least 24 pixels wide. Callouts count only entries inside the time selection.
 
 ## Header controls
@@ -91,7 +91,7 @@ Details to know:
 
 ## Metric overlay and legend
 
-When a performance log or recording is open, curve chips appear in a legend strip between the workspace and the timeline header, grouped under the source name. Each chip shows a colored dot, a short counter label, and the latest value, for example **Temperatur 33,1 °C**. Hovering a chip shows the full counter name and source.
+When a performance log or recording is open, curve chips appear in a legend strip between the workspace and the timeline header, grouped under the source name. Each chip shows a colored dot, a short counter label, and the latest value, for example **Temperature 33,1 °C**. Hovering a chip shows the full counter name and source.
 
 ![Metric legend, timeline controls, and curves](assets/screenshots/wpf/wpf-timeline-metrics.png)
 
@@ -133,6 +133,6 @@ Tips for this workflow:
 ## Status, tooltips, and limitations
 
 - The status bar briefly reports **Timeline filter: HH:mm:ss – HH:mm:ss** when a range is applied; the next filter pass replaces it with **N of M entries shown**. The persistent **shown** count on the right is the reliable number.
-- One hover tooltip word is still German: entries outside the time selection are labeled **außerhalb**. Some panel tooltips, such as **Panel ausfahren**, are also still German.
+- The hover tooltip labels entries outside the current time selection **outside**. Panel button tooltips read **Open panel**, **Pin panel**, **Unpin panel — collapses to the edge**, and **Close panel — reopen via View → Panels**.
 - Bar heights normalize against the busiest bucket in the current view, so zooming or filtering changes relative bar heights; the time axis stays an absolute ruler.
 - The timeline and metric overlay are WPF features. For the terminal and PowerShell equivalents, see [TUI Guide](TUI-Guide) and [PowerShell Guide](PowerShell-Guide).

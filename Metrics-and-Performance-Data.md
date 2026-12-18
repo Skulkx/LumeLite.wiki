@@ -10,7 +10,7 @@ Performance logs are **separate from log sources**. They live in their own list 
 
 There are four ways performance data reaches the viewer:
 
-1. **Android Logcat battery curves.** When you load a Logcat file, the analysis pass extracts battery readings and adds a performance log named `<log file> — Akku` with four counters: `Akkustand`, `Temperatur`, `Spannung`, and `Strom`. It appears under **PERFORMANCE LOGS** once analysis finishes, and it disappears when you close the matching log source. See [Analysis-and-Analyzers](Analysis-and-Analyzers).
+1. **Android Logcat battery curves.** When you load a Logcat file, the analysis pass extracts battery readings and adds a performance log named `<log file> — Battery` with four counters: `Battery Level`, `Temperature`, `Voltage`, and `Current`. It appears under **PERFORMANCE LOGS** once analysis finishes, and it disappears when you close the matching log source. See [Analysis-and-Analyzers](Analysis-and-Analyzers).
 2. **PDH-CSV files.** These are CSV files exported by Windows Performance Monitor. Open them with **Load…**, **+ Add**, drag and drop, or the file dialog filter **Performance Logs (*.csv, *.blg)**. A file is recognized by its first line starting with `(PDH-CSV` rather than by extension; any other `.csv` goes through the normal log parsers.
 3. **`.blg` files.** These are PerfMon's binary logs. LumeLite converts them with Windows' built-in `relog.exe` (`C:\Windows\System32\relog.exe`) into a temporary PDH-CSV and reads that. Conversion has a five-minute timeout; the temporary file (`%TEMP%\mlv2-relog-<guid>.csv`) is deleted when you close the performance log, when you use **Load…** to replace the session, or when the app exits.
 4. **A live recording.** The optional **PerfCounterRecorder** plugin adds a **● Record** button to the toolbar. It samples counters on this Windows machine once per second. See the recording section below and [Plugin-System](Plugin-System).
@@ -29,7 +29,7 @@ Opening a performance log that is already open is refused with a status message 
 Each performance log gets a card under **PERFORMANCE LOGS** in the left panel with the same visual style as log source cards:
 
 - **Color dot** — the color used for the source's legend group; assigned when the source is added.
-- **Display name** — the file name for CSV and BLG files, `<log file> — Akku` for Logcat battery curves, or `Live — HH:mm:ss` for a recording.
+- **Display name** — the file name for CSV and BLG files, `<log file> — Battery` for Logcat battery curves, or `Live — HH:mm:ss` for a recording.
 - **Summary line** — `<N> counters · <start> – <end>` in local time, or `no data` when no samples are available.
 - **Red note** — shown when a recording started with missing counters, for example `2 of 8 counters unavailable`.
 - **⤓ (Save)** — saves the performance log as a PDH-CSV file.
@@ -49,7 +49,7 @@ Each chip shows a color dot, a short label, and the latest value:
 - The value on the right is the most recent sample formatted with its unit (%, bytes, bytes/s, ms, °C, mV, mA, or a plain count) in your Windows regional format.
 - Click a chip to toggle its curve on or off. The dot keeps the curve's fixed color even when the curve is hidden; switching curves never changes colors.
 - Up to **12 curves** can be drawn at once. If you select more, extra chips are marked with a gray dot and a warning at the right of the legend says how many more are selected than the 12 that can be drawn at once.
-- When a performance log opens, up to **three** curves are preselected. Preference goes to counters matching `Akkustand`, `% Processor Time`, `Available MBytes`, `Committed Bytes`, `GPU Utilization`, or `% Usage`; if fewer than three match, the remaining slots are filled in the file's counter order. For the Logcat battery performance log this selects `Akkustand`, `Temperatur`, and `Spannung`; `Strom` starts off.
+- When a performance log opens, up to **three** curves are preselected. Preference goes to counters matching `Battery Level`, `% Processor Time`, `Available MBytes`, `Committed Bytes`, `GPU Utilization`, or `% Usage`; if fewer than three match, the remaining slots are filled in the file's counter order. For the Logcat battery performance log this selects `Battery Level`, `Temperature`, and `Voltage`; `Current` starts off.
 
 On the timeline itself (see [Timeline](Timeline)):
 
@@ -138,7 +138,7 @@ sequenceDiagram
 
 - Clicking **✕** on a performance log card removes it and its curves. For `.blg` sources, the temporary CSV is deleted at the same time.
 - Using **Load…** replaces the whole session: all open log sources and all performance logs are closed first (after the confirmation prompt), and `.blg` temporary files are deleted.
-- Closing the Logcat source that produced `<log file> — Akku` removes that battery performance log too.
+- Closing the Logcat source that produced `<log file> — Battery` removes that battery performance log too.
 - Performance logs are not restored at the next start. To keep one, save it as a file.
 - Unreadable or unavailable counters are never written as zero. PDH-CSV fields like `n/a` or empty values are skipped, and saved recordings write an empty field for a gap, so a missing sample never masquerades as a real reading of zero.
 

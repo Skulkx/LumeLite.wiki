@@ -104,7 +104,7 @@ If borders look broken, run the TUI in **Windows Terminal** rather than the lega
 
 ## Huge files and performance
 
-- **32 GB per file limit:** Text files larger than 32 GB are rejected with a message like `'<file>' ist <size> GB groß. Einzeldateien über 32 GB werden nicht unterstützt.` (the message is in German in the current build). Split the file by time or component.
+- **32 GB per file limit:** Text files larger than 32 GB are rejected with a message like `'<file>' is <size> GB. Individual files over 32 GB are not supported.` Split the file by time or component.
 - **Parser choice matters:** CMTrace, Android Logcat, and Universal Text use the fast span path directly on mapped bytes. JSON Lines, W3C, CSV, Log4j, Syslog, Journald, SQL Server, and Combined spend more work per line through the legacy adapter. A multi-GB JSONL or CSV file will load more slowly than a similar-sized CMTrace or plain text file.
 - **Use filters to narrow the view:** The log list only materializes visible rows, and exporting streams entries lazily. Filtering by source, severity, time range, or text reduces the row set and makes interaction snappier.
 - **Close sources you do not need:** Closing a source releases its mapped slice and any derived curves.

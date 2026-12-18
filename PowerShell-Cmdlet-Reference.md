@@ -284,7 +284,7 @@ Get-LogAnalysis [[-Analyzer] <string[]>] [<CommonParameters>]
 - Requires loaded sources (`NoSources`); there is no pipeline input.
 - Calls `LogService.RunAnalysis` with all registered analyzer factories; fresh analyzer instances are created for each run. Analyzers include a statistics collector in the same scan, but only `AnalysisResult` findings are returned by this cmdlet.
 - Results are ordered by `Severity` descending (Critical, Error, Warning, Info for findings produced by the built-in analyzers). `-Analyzer` is applied to `AnalyzerName` after the run.
-- Registered analyzer display names with the bundled module: `Known Error Patterns`, `Repeated Message Detection`, `Log-Profil`, `Android-Akku`, `Android-Performance`, `Android-Ressourcen`, `Android-Security und Funk`, and `Android-Stabilitaet`. The Android analyzers produce findings only on logs that contain the corresponding Android logcat signals.
+- Registered analyzer display names with the bundled module: `Known Error Patterns`, `Repeated Message Detection`, `Log Profile`, `Android Stability`, `Android Performance`, `Android Security and Radio`, `Android Resources`, and `Android Battery`. Analyzer display names and finding titles are English. The Android analyzers produce findings only on logs that contain the corresponding Android logcat signals.
 
 **Returns** `LumeLite.Core.Models.AnalysisResult` objects with these properties:
 
@@ -303,7 +303,7 @@ Get-LogAnalysis [[-Analyzer] <string[]>] [<CommonParameters>]
 ```powershell
 Get-LogAnalysis | Format-Table Severity, AnalyzerName, Title -AutoSize
 Get-LogAnalysis -Analyzer 'Known*' | Format-List Severity, AnalyzerName, Title, Description, SuggestedFix
-Get-LogAnalysis -Analyzer 'Repeated*', 'Log-Profil'
+Get-LogAnalysis -Analyzer 'Repeated*', 'Log Profile'
 ```
 
 ## Get-LogTimeline

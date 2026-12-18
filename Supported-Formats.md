@@ -91,7 +91,7 @@ The TUI and PowerShell module do not host the metric store, so PDH-CSV and `.blg
 
 ## Analyzers and formats
 
-Analyzers are built into the application, not into the parser plugins. The general analyzers (**Known Error Patterns**, **Repeated Message Detection**, and **Log-Profil**) run across all loaded sources regardless of format. The five Android analyzer packages evaluate only entries from sources parsed by **Android Logcat** and ignore other sources in a mixed session. See [Analysis and Analyzers](Analysis-and-Analyzers).
+Analyzers are built into the application, not into the parser plugins. The general analyzers (**Known Error Patterns**, **Repeated Message Detection**, and **Log Profile**) run across all loaded sources regardless of format. The five Android analyzer packages evaluate only entries from sources parsed by **Android Logcat** and ignore other sources in a mixed session. See [Analysis and Analyzers](Analysis-and-Analyzers).
 
 ## Related pages
 

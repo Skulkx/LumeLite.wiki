@@ -128,7 +128,7 @@ Get-LogAnalysis | Format-Table Severity, AnalyzerName, Title -AutoSize
 Get-LogAnalysis -Analyzer 'Known*' | Format-List Severity, AnalyzerName, Title, Description, SuggestedFix
 ```
 
-`Get-LogAnalysis` runs all registered record analyzers in one store scan, most severe first. On the demo data it reports Critical `Error burst: 23 errors in 60s` and repeated-message findings from `Repeated Message Detection`, Warning `Timeout (501x)` from `Known Error Patterns`, and Info findings from `Log-Profil`. `-Analyzer` matches analyzer display names by exact match, substring (without wildcards), or PowerShell wildcards; names mix English and German (`Known Error Patterns`, `Repeated Message Detection`, `Log-Profil`, `Android-*`).
+`Get-LogAnalysis` runs all registered record analyzers in one store scan, most severe first. On the demo data it reports Critical `Error burst: 23 errors in 60s` and repeated-message findings from `Repeated Message Detection`, Warning `Timeout (501x)` from `Known Error Patterns`, and Info findings `Top Tags` and `Top PIDs` from `Log Profile`. `-Analyzer` matches analyzer display names by exact match, substring (without wildcards), or PowerShell wildcards; the display names are English: `Known Error Patterns`, `Repeated Message Detection`, `Log Profile`, `Android Stability`, `Android Performance`, `Android Security and Radio`, `Android Resources`, and `Android Battery`.
 
 ![Get-LogStatistics summary and Get-LogAnalysis findings](assets/screenshots/powershell/ps-analysis.png)
 

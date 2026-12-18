@@ -5,7 +5,7 @@ Terms used across the LumeLite wiki, in alphabetical order. Follow the linked pa
 | Term | Meaning |
 |---|---|
 | **Analysis / analyzer** | LumeLite's built-in checks that scan loaded log entries for known error patterns, repeated messages, log-profile anomalies, and Android-specific issues. Findings appear in the **Analysis** panel. See [Analysis and Analyzers](Analysis-and-Analyzers). |
-| **Analysis package** | A named group of related analyzers or findings, such as the general analyzers or one of the five Android packages (`Android-Stabilitaet`, `Android-Performance`, `Android-Security und Funk`, `Android-Ressourcen`, `Android-Akku`). |
+| **Analysis package** | A named group of related analyzers or findings, such as the general analyzers or one of the five Android packages (`Android Stability`, `Android Performance`, `Android Security and Radio`, `Android Resources`, `Android Battery`). |
 | **Auto-scroll** | Automatic following of newly appended rows at the end of the log list while new entries arrive in live mode. In the TUI, scrolling up pauses it and `G` jumps to the end and re-enables it; WPF stores its auto-scroll setting in the session. |
 | **BLG (`.blg`)** | Windows Performance Monitor binary log format. In WPF it is treated as a performance log and converted through the system `relog.exe`; it is not parsed as a text log. See [Metrics and Performance Data](Metrics-and-Performance-Data). |
 | **Bookmark** | A saved marker on a log entry, with a note and a short message excerpt, listed in the bookmarks area and restored with the WPF session. Toggle with `Ctrl+B` or the detail header in WPF. See [Bookmarks and Highlights](Bookmarks-and-Highlights). |

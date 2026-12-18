@@ -50,8 +50,6 @@ Info findings (such as the log profile, battery wear, or informational Android s
 - **Copy finding** copies a block in this shape: `[Severity] Title (SourceName, yyyy-MM-dd HH:mm:ss.fff)`, followed by the description, and, if present, a line `Suggested fix: ...`. The timestamp is omitted when the finding has none.
 - **Jump to entry** exists only when the finding has linked entries. It jumps to the **first** linked entry. Each finding keeps at most 50 linked entries, while the count in its title is the full number of hits. If the target entry is hidden by your current filter, the jump does nothing; clear the filter first (see [Filter-and-Search](Filter-and-Search)). The jump selects the row in the list; it does not force the detail panel open.
 
-> **Note:** Some analyzer titles, descriptions, and suggested fixes are still in German in the current version, even though the panel labels are English. The quotes below reproduce the text as it appears.
-
 ## What the analyzers look for
 
 ### Known Error Patterns
@@ -83,65 +81,65 @@ Info findings (such as the log profile, battery wear, or informational Android s
 - **How to act:** Open the linked entries and check whether the repetition is expected periodic logging or a feedback loop. The suggestion mentions finding the root cause and considering circuit-breaker logic or rate limiting for logging.
 - **Limits and false positives:** Normalization deliberately merges messages that differ only by IDs, numbers, or paths (for example "batch 17" and "batch 42"), so the grouped count can be larger than any single exact message. Normal periodic messages can legitimately cross the 5% threshold. Only the top five groups are reported, so smaller repeats are omitted.
 
-### Log-Profil
+### Log Profile
 
 - **Question it answers:** What does the overall log look like, regardless of format: who logs most, where does the clock jump, and where is the biggest pause?
 - **How it works:** Runs on every loaded log, not only Android logs.
 
 | Finding title | Severity | Meaning |
 |---|---|---|
-| `Haeufigste Tags` | Info | Top five tags/categories with count and share of all entries |
-| `Haeufigste PIDs` | Info | Top five source IDs (for Logcat, process IDs) with count and share |
-| `Puffer-Neustarts (Nx)` | Info | Lines starting with `--------- beginning of ` (ring-buffer boundaries in Logcat dumps). Linked to the marker lines |
-| `Uhr springt rueckwaerts (Nx)` | Warning | Places in file order where timestamps jump back by more than 2 seconds. The list is sorted by time, the file is not. Names the first affected line |
-| `Zeitluecke im Log` | Info | Largest gap between consecutive timestamped entries when it is more than 20 times the typical (median) interval. Reports duration, start time, and typical interval |
+| `Top Tags` | Info | Top five tags/categories with count and share of all entries |
+| `Top PIDs` | Info | Top five source IDs (for Logcat, process IDs) with count and share |
+| `Buffer Restarts (Nx)` | Info | Lines starting with `--------- beginning of ` (ring-buffer boundaries in Logcat dumps). Linked to the marker lines |
+| `Clock Jumps Backwards (Nx)` | Warning | Places in file order where timestamps jump back by more than 2 seconds. The list is sorted by time, the file is not. Names the first affected line |
+| `Log Time Gap` | Info | Largest gap between consecutive timestamped entries when it is more than 20 times the typical (median) interval. Reports duration, start time, and typical interval |
 
 - **How to act:** Use tag and PID rankings to see which components dominate. For buffer restarts, remember that lines from different buffers do not necessarily belong to the same event. Treat timestamps before a backwards clock jump with caution.
 - **Limits:** Tag, PID, clock-jump, and gap findings have no linked entries, so they offer **Copy finding** only. The gap is measured on the merged, time-sorted timeline, so combining sources with different coverage can produce a gap that exists only in the combined view. A pause under 20 times the typical interval is not reported, and backwards jumps under 2 seconds are treated as normal interleaving.
 
 ### Android analyzer packages
 
-The five Android packages run **only on entries parsed by the Android Logcat parser**. In mixed sessions with other formats, non-Logcat entries are ignored by these packages. All of their finding cards are written in German.
+The five Android packages run **only on entries parsed by the Android Logcat parser**. In mixed sessions with other formats, non-Logcat entries are ignored by these packages. Their finding cards are written in English.
 
 ![Analysis panel scrolled down to the Android findings from the bundled Logcat sample](assets/screenshots/wpf/wpf-analysis-android.png)
 
-#### Android Stability (`Android-Stabilitaet`)
+#### Android Stability
 
 - **Question it answers:** Did apps or system services crash, hang, or get killed?
-- **Findings:** `ANR (App reagiert nicht)` (Critical, needs the `ActivityManager` tag and "ANR in "), `Java-Absturz` (Critical, "FATAL EXCEPTION"), `Nativer Absturz` (Critical, `DEBUG` tag with a signal such as `SIGSEGV`, `SIGABRT`, or `SIGBUS`), `Tombstone geschrieben` (Critical, `tombstoned` tag), `Watchdog schlaegt zu` (Critical, "WATCHDOG KILLING" or "Blocked in handler on"), `Speicherkiller aktiv` (Warning, `lmkd` tag with "Killing '"), and `Prozesse beendet` (Info, "has died" with "(pid ").
+- **Findings:** `ANR (App Not Responding)` (Critical, needs the `ActivityManager` tag and "ANR in "), `Java Crash` (Critical, "FATAL EXCEPTION"), `Native Crash` (Critical, `DEBUG` tag with `signal ` and a signal name such as `SIGSEGV`, `SIGABRT`, or `SIGBUS`), `Tombstone Written` (Critical, `tombstoned` tag), `Watchdog Triggered` (Critical, "WATCHDOG KILLING" or "Blocked in handler on"), `Low-Memory Killer Active` (Warning, `lmkd` tag with "Killing '"), and `Processes Terminated` (Info, "has died" with "(pid ").
 - **How to act:** Start from **↗ Jump to entry** and read the stack trace or following lines. The suggested fixes point to the stack trace, `/data/tombstones`, handler names for watchdog blocks, and memory pressure for the low-memory killer.
-- **Limits:** `Prozesse beendet` is normal Android behavior and only worth following up for foreground apps. The analyzers match message forms and exact tags to avoid false hits from service names containing words like "Watchdog", but a matched line is still a pointer to inspect, not a proven root cause.
+- **Limits:** `Processes Terminated` is normal Android behavior and only worth following up for foreground apps. The analyzers match message forms and exact tags to avoid false hits from service names containing words like "Watchdog", but a matched line is still a pointer to inspect, not a proven root cause.
 
-#### Android Performance (`Android-Performance`)
+#### Android Performance
 
 - **Question it answers:** Where does the device stutter, block, start slowly, or churn memory?
-- **Findings:** `Ruckler beim Zeichnen` (Warning, "Skipped N frames"; the description gives the worst frame drop and an approximate duration at an assumed 60 fps), `Blockierende Aufrufe` (Warning, "Slow operation", "Slow dispatch", or "Slow delivery"), `StrictMode-Verstoesse` (Info), `GC-Druck` (Info, "GC freed"), `Speicherwarnungen` (Info, "onTrimMemory"), and `Kaltstarts` (Info, "Displayed " with a `: +` timing such as `+237ms`).
+- **Findings:** `Rendering Jank` (Warning, "Skipped N frames"; the description gives the worst frame drop and an approximate duration at an assumed 60 fps), `Blocking Calls` (Warning, "Slow operation", "Slow dispatch", or "Slow delivery"), `StrictMode Violations` (Info, "StrictMode policy violation"), `GC Pressure` (Info, "GC freed"), `Memory Warnings` (Info, "onTrimMemory"), and `Cold Starts` (Info, "Displayed " with a `: +` timing such as `+237ms`).
 - **How to act:** Use the linked rows for the actual operation names and start times. The suggestions focus on moving work off the main thread and reducing allocations while drawing.
 - **Limits:** The frame-to-milliseconds estimate assumes 60 fps. StrictMode violations, GC messages, memory warnings, and cold starts are informational; they appear whenever present, not only when a threshold is crossed.
 
-#### Android Security and Radio (`Android-Security und Funk`)
+#### Android Security and Radio
 
 - **Question it answers:** Were permissions denied, did security checks fail, and what did Bluetooth and Wi-Fi do?
-- **Findings:** `Verweigerte Berechtigung` (Warning, "Permission Denial"), `SecurityException` (Warning), `Bluetooth-Aktivitaet` (Info, tags starting with `bt_` or the `BtGatt` and `BluetoothAdapter` tags), and `WLAN-Aktivitaet` (Info, `WifiService`, `wpa_supplicant`, and tags starting with `SemWifi`).
-- **How to act:** For permission and security findings, check caller, target, and the stack trace in following lines, then verify the app's manifest. Bluetooth and WLAN activity findings are explicitly "not a fault"; they are an entry point for investigating connection state changes and disconnects.
+- **Findings:** `Permission Denials` (Warning, "Permission Denial"), `SecurityException` (Warning), `Bluetooth Activity` (Info, tags starting with `bt_` or the `BtGatt` and `BluetoothAdapter` tags), and `Wi-Fi Activity` (Info, `WifiService`, `wpa_supplicant`, and tags starting with `SemWifi`).
+- **How to act:** For permission and security findings, check caller, target, and the stack trace in following lines, then verify the app's manifest. Bluetooth and Wi-Fi activity findings are explicitly "not a fault"; they are an entry point for investigating connection state changes and disconnects.
 - **Limits:** Presence of Bluetooth or Wi-Fi lines depends on what the device logged. Absence of a finding only means no matching line existed in the loaded logcat source.
 
-#### Android Resource Health (`Android-Ressourcen`)
+#### Android Resources
 
 - **Question it answers:** Did the device run out of memory, hit storage errors, or lose the graphics driver?
-- **Findings:** `Arbeitsspeicher knapp` (Warning, `OutOfMemoryError`, `onLowMemory`, or the `kswapd` tag), `Speichermedium auffaellig` (Critical, kernel storage errors such as `EXT4-fs error`, `F2FS-fs error`, `I/O error`, `ENOSPC`, `SQLITE_CORRUPT`, `remount-ro`), and `Grafik gestoert` (Warning, `GPU HANG`, `gpu fault`, `EGL_BAD`).
+- **Findings:** `Low Memory` (Warning, `OutOfMemoryError`, `onLowMemory`, or the `kswapd` tag), `Storage Media Alert` (Critical, kernel storage errors such as `EXT4-fs error`, `F2FS-fs error`, `I/O error`, `blk_update_request`, `ENOSPC`, `SQLITE_CORRUPT`, `remount-ro`), and `Graphics Problem` (Warning, `GPU HANG`, `gpu fault`, `EGL_BAD`).
 - **How to act:** The suggestions point to memory consumers, checking the storage device and free space, and checking graphics driver and app. Findings are phrased as indicators, not diagnoses ("check the storage device", not "the disk is broken").
 - **Limits:** Silent means no matching pattern, not proof of health. The storage patterns are narrow indicators, and the code's own notes say that the storage/ROM branch is exercised only by synthetic test data, so treat those findings as a reason to verify.
 
-#### Android Battery (`Android-Akku`)
+#### Android Battery
 
 - **Question it answers:** How did the battery age, heat up, and report its health during the recording?
 - **Data source:** Structured `BatteryService` lines (`ACTION_BATTERY_CHANGED` with `level`, `temperature` in tenths of a degree, `voltage`, `current_now` or `current_avg`, `status`, `health`) and Samsung `asoc` lines for absolute state of charge.
-- **Findings:**
-  - `Akkuverschleiss` reports the lowest remaining capacity from `asoc`. Below 80% it becomes Warning and suggests that a noticeably shorter runtime is normal and a replacement is worth considering; at 80% or above it is Info.
-  - `Akkuzustand gemeldet` reports each non-GOOD health state (for example `OVERHEAT`, `DEAD`, `COLD`, `OVER_VOLTAGE`) with its count. `DEAD` is Critical; other states are Warning.
-  - `Akku wird heiss` is Warning when the peak temperature reaches 45 °C or more and names the peak value.
-- **Curves:** In the same run, the battery analyzer builds four curves — `Akkustand`, `Temperatur`, `Spannung`, and `Strom` — and publishes them as a performance log named `<log file> — Akku`. See [Metrics-and-Performance-Data](Metrics-and-Performance-Data).
+- **Findings:** Battery finding titles have no `(Nx)` count suffix; `Battery Health Reported` includes the health state count in its description.
+  - `Battery Wear` reports the lowest remaining capacity from `asoc`. Below 80% it becomes Warning and suggests that a noticeably shorter runtime is normal and a replacement is worth considering; at 80% or above it is Info.
+  - `Battery Health Reported` reports each non-GOOD health state (for example `OVERHEAT`, `DEAD`, `COLD`, `OVER_VOLTAGE`) with its count. `DEAD` is Critical; other states are Warning.
+  - `Battery Is Hot` is Warning when the peak temperature reaches 45 °C or more and names the peak value.
+- **Curves:** In the same run, the battery analyzer builds four curves — `Battery Level`, `Temperature`, `Voltage`, and `Current` — and publishes them as a performance log named `<log file> — Battery`. See [Metrics-and-Performance-Data](Metrics-and-Performance-Data).
 - **How to act:** Use the curves on the timeline to correlate temperature and current with events. For health findings outside GOOD, check temperature, charger, and cable.
 - **Limits:** Battery findings have no linked entries, so they offer **Copy finding** only. They depend on the device logging battery broadcasts and the vendor's `asoc` value; absence of those lines means no battery findings and no battery curves.
 
