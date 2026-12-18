@@ -172,7 +172,9 @@ Get-LogEntries -Level Error -Pattern timeout -Color -Highlight 'refused','retry'
 
 Colored mode returns strings, so do not pipe it into `Export-Log` or other object cmdlets (PowerShell cannot bind the strings to the `LogEntry` pipeline parameter). Call `Export-Log` directly with filters, or pipe `Get-LogEntries` without `-Color`.
 
-![Colored timeline bars and colored Get-LogEntries output with timeout highlighted](assets/screenshots/powershell/ps-timeline-color.png)
+![Colored timeline bars from Get-LogTimeline](assets/screenshots/powershell/ps-timeline-color.png)
+
+![Colored Get-LogEntries output with the matched word highlighted](assets/screenshots/powershell/ps-colored-entries.png)
 
 `Get-LogTimeline` renders bars unless `-AsObject` is set:
 
