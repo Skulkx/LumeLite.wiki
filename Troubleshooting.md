@@ -94,7 +94,7 @@ Metric overlays are a WPF feature; TUI and PowerShell do not load performance lo
 
 ## TUI symbols and fonts
 
-If panel icons appear as boxes or question marks, the terminal is missing the icon glyphs from a Nerd Font. The text labels (`Quellen`, `Protokoll`, `Statistik`, `Zeitachse`) remain readable. To fix the icons:
+If panel icons appear as boxes or question marks, the terminal is missing the icon glyphs from a Nerd Font. The text labels (`Sources`, `Log`, `Statistics`, `Timeline`) remain readable. To fix the icons:
 
 1. Install a Nerd Font on Windows.
 2. In Windows Terminal, open **Settings → Profiles → Appearance → Font face** and choose the Nerd Font.

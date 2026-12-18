@@ -85,23 +85,23 @@ You can pass log files as arguments to load them immediately:
 .\LumeLite.TUI.exe C:\Logs\app.log C:\Logs\api.log
 ```
 
-Without arguments, the empty workspace appears. Its clickable empty-state lines are in German:
+Without arguments, the empty workspace appears. Its clickable empty-state lines are:
 
-- `O  Dateien öffnen` – opens the file dialog (or press `O` anywhere)
-- `Beispiellogs laden` – loads the `sample-*` logs from the `samples` folder next to the executable
-- `Zuletzt geöffnet:` – the last five files you opened; select with the arrow keys and `Enter` or click
-- `F10 öffnet das Menü.` – opens the menu bar
+- `O  Open files` – opens the file dialog (or press `O` anywhere)
+- `Load sample logs` – loads the `sample-*` logs from the `samples` folder next to the executable
+- `Recently opened:` – the last five files you opened; select with the arrow keys and `Enter` or click
+- `F10 opens the menu.` – opens the menu bar
 
-The TUI's menus, status messages, and inline help are currently in German; the keys and layout match the descriptions in this wiki.
+The TUI's menus, status messages, and inline help are in English; the keys and layout match the descriptions in this wiki.
 
-![LumeLite TUI workspace with sample logs](assets/screenshots/tui/tui-workspace.png)
+![LumeLite TUI workspace with four demo logs and English labels for Sources, Log, Statistics, and Timeline](assets/screenshots/tui/tui-workspace.png)
 
-The workspace shows sources on the left, the merged log in the center, statistics on the right, and the timeline with its overview strip along the bottom. The footer shows the active area's key hints and auto-scroll state.
+The workspace shows sources on the left, the merged log in the center, statistics on the right, and the timeline along the bottom. The status line shows loading and auto-scroll state, and the footer shows the active area's key hints.
 
 ## 5. First-time terminal setup
 
 - **Use Windows Terminal.** It handles the mouse wheel, resizing, and Unicode box drawing much better than the legacy console host.
-- **Optional Nerd Font:** install any Nerd Font (for example from nerd-fonts.com or your package manager), then set it for your Windows Terminal profile under **Settings → Profiles → Appearance → Font face**. Without a Nerd Font, source and panel icons appear as replacement boxes, but labels such as `Quellen`, `Protokoll`, and `Statistik` stay readable.
+- **Optional Nerd Font:** install any Nerd Font (for example from nerd-fonts.com or your package manager), then set it for your Windows Terminal profile under **Settings → Profiles → Appearance → Font face**. Without a Nerd Font, source and panel icons appear as replacement boxes, but labels such as `Sources`, `Log`, `Statistics`, and `Timeline` stay readable.
 - **Mouse:** clicking focuses a pane; the mouse wheel scrolls the pane under the pointer; double-clicking a log line opens the detail view. While LumeLite captures the mouse, use `Shift`+drag in Windows Terminal to select text, or press `M` to release the mouse to the terminal (press `M` again to re-enable it).
 - **Help:** press `F1` or `?` for the in-app key reference.
 
@@ -111,7 +111,7 @@ The workspace shows sources on the left, the merged log in the center, statistic
 2. The status line reports loaded entry counts.
 3. `F1` opens the help overlay.
 
-If only `ParserUniversalText` is installed, the empty-state **Beispiellogs laden** action will report load errors for the CMTrace, JSON Lines, and Logcat samples because their parsers are missing; the Universal Text sample loads.
+If only `ParserUniversalText` is installed, the empty-state **Load sample logs** action will report load errors for the CMTrace, JSON Lines, and Logcat samples because their parsers are missing; the Universal Text sample loads.
 
 ## Update
 

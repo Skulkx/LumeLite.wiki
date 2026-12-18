@@ -85,7 +85,7 @@ See [Timeline](Timeline) for how zoom, selection, and filters interact.
 
 ## TUI keyboard shortcuts
 
-> **Language note:** The TUI's menus, status messages, and inline help are currently in German. The key bindings below are verified against the TUI source and the in-app help (`F1` or `?`).
+The TUI's menus, status messages, and inline help are in English. The key bindings below are verified against the TUI source and the in-app help (`F1` or `?`).
 
 ### General
 
@@ -101,7 +101,7 @@ See [Timeline](Timeline) for how zoom, selection, and filters interact.
 | `M` | Release mouse reporting so the terminal can select text, or re-enable it |
 | `Ctrl+Q` | Quit (saves the recent-files list) |
 | `Up` / `Down`, `Enter` | In the menu: select an item and run it |
-| `Left` / `Right`, `Esc` / `F10` | In the menu: switch between menus (Datei, Filter, Zeit, Hilfe), or close the menu |
+| `Left` / `Right`, `Esc` / `F10` | In the menu: switch between menus (File, Filter, Time, Help), or close the menu |
 
 ### Empty state
 

@@ -91,9 +91,9 @@ The TUI release ZIP contains `LumeLite.TUI.exe` and a `samples` folder, but pars
 
 1. Unpack the TUI ZIP and the parser plugin ZIPs (at least `ParserUniversalText`, all eight for every format) into the same folder, so `LumeLite.TUI.exe` and `plugins\<Name>\<Name>.dll` sit side by side. See [Install TUI](Install-TUI).
 2. Start `.\LumeLite.TUI.exe` in Windows Terminal, or pass files directly: `.\LumeLite.TUI.exe C:\Logs\app.log C:\Logs\api.log`.
-3. In the empty workspace, press `O` to open the file dialog, or select **Beispiellogs laden** to load the included samples. Press `F1` or `?` for the in-app key help.
+3. In the empty workspace, press `O` to open the file dialog, or select **Load sample logs** to load the included samples. Press `F1` or `?` for the in-app key help.
 
-The TUI's menu and inline help are currently in German; the keys behave as described in the [TUI Guide](TUI-Guide) and the [Keyboard and Mouse Reference](Reference-Keyboard-Shortcuts).
+The TUI labels, menus, status messages, and inline help are in English; the keys behave as described in the [TUI Guide](TUI-Guide) and the [Keyboard and Mouse Reference](Reference-Keyboard-Shortcuts).
 
 ## Optional: three-step PowerShell Quick Start
 
